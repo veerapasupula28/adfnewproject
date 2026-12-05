@@ -1,0 +1,16 @@
+{
+	"name": "octbatch2026adf",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "c42b2fa9-43bf-4886-82e0-d9c4c0f5172f",
+		"tenantId": "bcb085e1-b268-455c-8b1d-b3b94a512498"
+	}
+}

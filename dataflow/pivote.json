@@ -1,0 +1,53 @@
+{
+	"name": "pivote",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "pivote_DS",
+						"type": "DatasetReference"
+					},
+					"name": "pivotedata"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "pivoteoutput_DS",
+						"type": "DatasetReference"
+					},
+					"name": "sinkdata"
+				}
+			],
+			"transformations": [
+				{
+					"name": "rowsintocolums"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          Region as string,",
+				"          Product as string,",
+				"          Sales as integer",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> pivotedata",
+				"pivotedata pivot(groupBy(Region),",
+				"     pivotBy(Product),",
+				"     {Total Sales } = sum(Sales),",
+				"     columnNaming: '$N$V',",
+				"     lateral: true) ~> rowsintocolums",
+				"rowsintocolums sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> sinkdata"
+			]
+		}
+	}
+}
